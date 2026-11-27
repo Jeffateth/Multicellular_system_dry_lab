@@ -1,4 +1,4 @@
-# Group 1 · Growth signals in differentiating stem cells
+# Group 5 · Growth signals in differentiating stem cells
 
 MCS 2026 group project. We blocked the PI3K → AKT → mTOR pathway in differentiating human naive stem cells (HNES1) with **MK-2206** (blocks AKT) or **INK128** (blocks mTOR), or boosted it with **IGF**, and asked what happens to the pathway signal and to the cell types over 84 hours.
 

@@ -30,8 +30,8 @@ labels = c.obs["l0.3_s0"].map({k: name(prof.loc[k], share[k]) for k in prof.inde
 vote = KNeighborsClassifier(n_neighbors=15).fit(X, labels)
 
 full = sc.read_h5ad(DATA + "mcs2026_intensity.h5ad")
-G1 = ["DMSO", "PBS", "MK-2206", "Sapanisertib/INK128", "IGF"]
-sub = full[full.obs["condition"].astype(str).isin(G1)]
+G5 = ["DMSO", "PBS", "MK-2206", "Sapanisertib/INK128", "IGF"]
+sub = full[full.obs["condition"].astype(str).isin(G5)]
 df = sub.obs[["condition", "timepoint_h", "well", "area", "x_in_well", "y_in_well"]].copy()
 for col in ["condition", "well"]: df[col] = df[col].astype(str)
 df["timepoint_h"] = df["timepoint_h"].astype(int)
@@ -65,7 +65,7 @@ keys = ["condition", "timepoint_h", "well", "cell_type"]
 w = df.groupby(keys).agg(n=("area", "size"), area=("area", "median"), log_area=("log_area", "mean"),
                          resid=("resid", "mean"), nn5=("nn5", "median")).reset_index()
 w = w[w.n >= 20]
-w.to_csv(OUT + "group1_size_wells.csv", index=False)
+w.to_csv(OUT + "group5_size_wells.csv", index=False)
 
 print("\n### Median cell area per well (pixels), mean of wells")
 print(w.pivot_table(index=["cell_type", "timepoint_h"], columns="condition", values="area").round(0).to_string())

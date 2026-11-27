@@ -68,15 +68,15 @@ cut = np.quantile(d_ctrl, 0.99)
 d_all = nn.kneighbors(Xf, n_neighbors=1)[0][:, 0]
 full.obs["far"] = d_all > cut
 
-G1 = ["DMSO", "PBS", "MK-2206", "Sapanisertib/INK128", "IGF"]
+G5 = ["DMSO", "PBS", "MK-2206", "Sapanisertib/INK128", "IGF"]
 print("\n### Share of cells further from every control cell than 99% of controls are (%)")
-print((100 * full.obs.groupby("condition", observed=True)["far"].mean()).round(2).loc[G1].to_string())
+print((100 * full.obs.groupby("condition", observed=True)["far"].mean()).round(2).loc[G5].to_string())
 
 print("\n### Whole-plate shares (%), new types")
 print((100 * full.obs["cell_type"].value_counts(normalize=True)).round(2).to_string())
 
 # ---- per-well table for the group-1 conditions ----
-sub = full[full.obs["condition"].isin(G1)]
+sub = full[full.obs["condition"].isin(G5)]
 t = sub.to_df()[["p-S6", "Foxo1"]].join(sub.obs[["condition", "timepoint_h", "well", "cell_type", "far"]])
 t["condition"] = t["condition"].astype(str).replace({"Sapanisertib/INK128": "INK128"})
 t = t[t["cell_type"] != "artefact"]
@@ -86,8 +86,8 @@ wells = (t.groupby(keys).size().rename("n_cells").to_frame()
 for m in ["p-S6", "Foxo1"]:
     wells = wells.join(t.groupby(keys + ["cell_type"])[m].mean().unstack().add_prefix(m + "_"))
 wells = wells.reset_index()
-wells.to_csv(OUT + "group1_wells_refined.csv", index=False)
-print("\nsaved", OUT + "group1_wells_refined.csv", wells.shape)
+wells.to_csv(OUT + "group5_wells_refined.csv", index=False)
+print("\nsaved", OUT + "group5_wells_refined.csv", wells.shape)
 
 order = [x for x in TYPES if x in wells.columns]
 print("\n### Mean share per condition and time (%), average of wells")
