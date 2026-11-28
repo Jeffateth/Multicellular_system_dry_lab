@@ -1,0 +1,82 @@
+setting,readout,treatment,DMSO_60h,treated_60h,DMSO_84h,treated_84h,difference_60_84h,treated_lower_in_pairs,n_treated_wells,n_dmso_wells
+baseline,hypoblast_fraction,MK-2206,6.9205,0.4119,16.6111,2.1461,-10.4868,1.0,6,10
+baseline,hypoblast_fraction,INK128,6.9205,1.8033,16.6111,5.0189,-8.3546,1.0,6,10
+baseline,hypoblast_fraction,IGF,6.9205,5.7155,16.6111,15.0615,-1.3773,0.85,6,10
+baseline,hypoblast_or_epihypo_fraction,MK-2206,8.2957,0.7838,20.9311,3.5682,-12.4374,1.0,6,10
+baseline,hypoblast_or_epihypo_fraction,INK128,8.2957,2.3583,20.9311,7.0319,-9.9183,1.0,6,10
+baseline,hypoblast_or_epihypo_fraction,IGF,8.2957,6.8564,20.9311,18.805,-1.7827,0.7667,6,10
+baseline,hypoblast_count,MK-2206,250.2,11.3333,936.2,79.0,-548.0333,1.0,6,10
+baseline,hypoblast_count,INK128,250.2,47.0,936.2,128.6667,-505.3667,1.0,6,10
+baseline,hypoblast_count,IGF,250.2,212.3333,936.2,697.3333,-138.3667,0.8,6,10
+resolution 0.1,hypoblast_fraction,MK-2206,6.9768,0.4009,16.6995,2.1632,-10.5561,1.0,6,10
+resolution 0.1,hypoblast_fraction,INK128,6.9768,1.8338,16.6995,5.0583,-8.3921,1.0,6,10
+resolution 0.1,hypoblast_fraction,IGF,6.9768,5.7216,16.6995,15.0932,-1.4308,0.85,6,10
+resolution 0.1,hypoblast_or_epihypo_fraction,MK-2206,8.0633,0.5782,20.3673,3.2238,-12.3143,1.0,6,10
+resolution 0.1,hypoblast_or_epihypo_fraction,INK128,8.0633,2.2275,20.3673,6.6837,-9.7597,1.0,6,10
+resolution 0.1,hypoblast_or_epihypo_fraction,IGF,8.0633,6.617,20.3673,18.2579,-1.7778,0.7667,6,10
+resolution 0.1,hypoblast_count,MK-2206,252.2,11.0,941.2,79.6667,-551.3667,1.0,6,10
+resolution 0.1,hypoblast_count,INK128,252.2,47.6667,941.2,129.6667,-508.0333,1.0,6,10
+resolution 0.1,hypoblast_count,IGF,252.2,212.6667,941.2,698.6667,-141.0333,0.8,6,10
+resolution 0.2,hypoblast_fraction,MK-2206,7.0168,0.4009,17.2301,2.2645,-10.7907,1.0,6,10
+resolution 0.2,hypoblast_fraction,INK128,7.0168,1.8338,17.2301,5.0846,-8.6642,1.0,6,10
+resolution 0.2,hypoblast_fraction,IGF,7.0168,5.784,17.2301,15.4458,-1.5085,0.85,6,10
+resolution 0.2,hypoblast_or_epihypo_fraction,MK-2206,10.278,1.8702,22.4124,4.6893,-13.0655,1.0,6,10
+resolution 0.2,hypoblast_or_epihypo_fraction,INK128,10.278,3.9692,22.4124,8.0553,-10.333,1.0,6,10
+resolution 0.2,hypoblast_or_epihypo_fraction,IGF,10.278,8.7364,22.4124,20.1384,-1.9078,0.7667,6,10
+resolution 0.2,hypoblast_count,MK-2206,253.6,11.0,971.8,83.3333,-565.5333,1.0,6,10
+resolution 0.2,hypoblast_count,INK128,253.6,47.6667,971.8,130.3333,-523.7,0.9833,6,10
+resolution 0.2,hypoblast_count,IGF,253.6,215.0,971.8,715.0,-147.7,0.7833,6,10
+resolution 0.5,hypoblast_fraction,MK-2206,7.1528,0.3905,17.7784,2.3438,-11.0985,1.0,6,10
+resolution 0.5,hypoblast_fraction,INK128,7.1528,1.8386,17.7784,5.1678,-8.9624,1.0,6,10
+resolution 0.5,hypoblast_fraction,IGF,7.1528,5.9612,17.7784,15.8742,-1.5479,0.8333,6,10
+resolution 0.5,hypoblast_or_epihypo_fraction,MK-2206,8.6674,0.7866,23.5005,4.6868,-13.3473,1.0,6,10
+resolution 0.5,hypoblast_or_epihypo_fraction,INK128,8.6674,2.4628,23.5005,7.273,-11.2161,1.0,6,10
+resolution 0.5,hypoblast_or_epihypo_fraction,IGF,8.6674,7.2694,23.5005,20.7812,-2.0587,0.8333,6,10
+resolution 0.5,hypoblast_count,MK-2206,257.0,10.6667,998.6,86.0,-579.4667,1.0,6,10
+resolution 0.5,hypoblast_count,INK128,257.0,47.3333,998.6,131.6667,-538.3,0.9667,6,10
+resolution 0.5,hypoblast_count,IGF,257.0,220.3333,998.6,731.3333,-151.9667,0.7833,6,10
+GATA4/SOX17 0.75,hypoblast_fraction,MK-2206,6.9205,0.4119,16.6111,2.1461,-10.4868,1.0,6,10
+GATA4/SOX17 0.75,hypoblast_fraction,INK128,6.9205,1.8033,16.6111,5.0189,-8.3546,1.0,6,10
+GATA4/SOX17 0.75,hypoblast_fraction,IGF,6.9205,5.7155,16.6111,15.0615,-1.3773,0.85,6,10
+GATA4/SOX17 0.75,hypoblast_or_epihypo_fraction,MK-2206,8.2957,0.7838,20.9311,3.5682,-12.4374,1.0,6,10
+GATA4/SOX17 0.75,hypoblast_or_epihypo_fraction,INK128,8.2957,2.3583,20.9311,7.0319,-9.9183,1.0,6,10
+GATA4/SOX17 0.75,hypoblast_or_epihypo_fraction,IGF,8.2957,6.8564,20.9311,18.805,-1.7827,0.7667,6,10
+GATA4/SOX17 0.75,hypoblast_count,MK-2206,250.2,11.3333,936.2,79.0,-548.0333,1.0,6,10
+GATA4/SOX17 0.75,hypoblast_count,INK128,250.2,47.0,936.2,128.6667,-505.3667,1.0,6,10
+GATA4/SOX17 0.75,hypoblast_count,IGF,250.2,212.3333,936.2,697.3333,-138.3667,0.8,6,10
+GATA4/SOX17 1.25,hypoblast_fraction,MK-2206,6.9205,0.4119,16.6111,2.1461,-10.4868,1.0,6,10
+GATA4/SOX17 1.25,hypoblast_fraction,INK128,6.9205,1.8033,16.6111,5.0189,-8.3546,1.0,6,10
+GATA4/SOX17 1.25,hypoblast_fraction,IGF,6.9205,5.7155,16.6111,15.0615,-1.3773,0.85,6,10
+GATA4/SOX17 1.25,hypoblast_or_epihypo_fraction,MK-2206,8.2957,0.7838,20.9311,3.5682,-12.4374,1.0,6,10
+GATA4/SOX17 1.25,hypoblast_or_epihypo_fraction,INK128,8.2957,2.3583,20.9311,7.0319,-9.9183,1.0,6,10
+GATA4/SOX17 1.25,hypoblast_or_epihypo_fraction,IGF,8.2957,6.8564,20.9311,18.805,-1.7827,0.7667,6,10
+GATA4/SOX17 1.25,hypoblast_count,MK-2206,250.2,11.3333,936.2,79.0,-548.0333,1.0,6,10
+GATA4/SOX17 1.25,hypoblast_count,INK128,250.2,47.0,936.2,128.6667,-505.3667,1.0,6,10
+GATA4/SOX17 1.25,hypoblast_count,IGF,250.2,212.3333,936.2,697.3333,-138.3667,0.8,6,10
+pluripotency 0.15,hypoblast_fraction,MK-2206,6.9205,0.4119,16.6111,2.1461,-10.4868,1.0,6,10
+pluripotency 0.15,hypoblast_fraction,INK128,6.9205,1.8033,16.6111,5.0189,-8.3546,1.0,6,10
+pluripotency 0.15,hypoblast_fraction,IGF,6.9205,5.7155,16.6111,15.0615,-1.3773,0.85,6,10
+pluripotency 0.15,hypoblast_or_epihypo_fraction,MK-2206,8.2957,0.7838,20.9311,3.5682,-12.4374,1.0,6,10
+pluripotency 0.15,hypoblast_or_epihypo_fraction,INK128,8.2957,2.3583,20.9311,7.0319,-9.9183,1.0,6,10
+pluripotency 0.15,hypoblast_or_epihypo_fraction,IGF,8.2957,6.8564,20.9311,18.805,-1.7827,0.7667,6,10
+pluripotency 0.15,hypoblast_count,MK-2206,250.2,11.3333,936.2,79.0,-548.0333,1.0,6,10
+pluripotency 0.15,hypoblast_count,INK128,250.2,47.0,936.2,128.6667,-505.3667,1.0,6,10
+pluripotency 0.15,hypoblast_count,IGF,250.2,212.3333,936.2,697.3333,-138.3667,0.8,6,10
+pluripotency 0.45,hypoblast_fraction,MK-2206,6.9205,0.4119,16.6111,2.1461,-10.4868,1.0,6,10
+pluripotency 0.45,hypoblast_fraction,INK128,6.9205,1.8033,16.6111,5.0189,-8.3546,1.0,6,10
+pluripotency 0.45,hypoblast_fraction,IGF,6.9205,5.7155,16.6111,15.0615,-1.3773,0.85,6,10
+pluripotency 0.45,hypoblast_or_epihypo_fraction,MK-2206,8.3009,0.7838,20.9477,3.5776,-12.4436,1.0,6,10
+pluripotency 0.45,hypoblast_or_epihypo_fraction,INK128,8.3009,2.3583,20.9477,7.0319,-9.9292,1.0,6,10
+pluripotency 0.45,hypoblast_or_epihypo_fraction,IGF,8.3009,6.8564,20.9477,18.805,-1.7936,0.7667,6,10
+pluripotency 0.45,hypoblast_count,MK-2206,250.2,11.3333,936.2,79.0,-548.0333,1.0,6,10
+pluripotency 0.45,hypoblast_count,INK128,250.2,47.0,936.2,128.6667,-505.3667,1.0,6,10
+pluripotency 0.45,hypoblast_count,IGF,250.2,212.3333,936.2,697.3333,-138.3667,0.8,6,10
+course rule,hypoblast_fraction,MK-2206,6.9713,0.4009,16.6995,2.1632,-10.5534,1.0,6,10
+course rule,hypoblast_fraction,INK128,6.9713,1.8338,16.6995,5.0583,-8.3894,1.0,6,10
+course rule,hypoblast_fraction,IGF,6.9713,5.7216,16.6995,15.0932,-1.428,0.85,6,10
+course rule,hypoblast_or_epihypo_fraction,MK-2206,6.9713,0.4009,16.6995,2.1632,-10.5534,1.0,6,10
+course rule,hypoblast_or_epihypo_fraction,INK128,6.9713,1.8338,16.6995,5.0583,-8.3894,1.0,6,10
+course rule,hypoblast_or_epihypo_fraction,IGF,6.9713,5.7216,16.6995,15.0932,-1.428,0.85,6,10
+course rule,hypoblast_count,MK-2206,252.0,11.0,941.2,79.6667,-551.2667,1.0,6,10
+course rule,hypoblast_count,INK128,252.0,47.6667,941.2,129.6667,-507.9333,1.0,6,10
+course rule,hypoblast_count,IGF,252.0,212.6667,941.2,698.6667,-140.9333,0.8,6,10

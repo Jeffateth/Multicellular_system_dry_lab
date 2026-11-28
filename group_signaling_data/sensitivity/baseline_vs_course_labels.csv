@@ -1,0 +1,8 @@
+baseline,Epiblast,Hypoblast,TE-like,artefact
+Epi-Hypo,1.0,0.0,0.0,0.0
+Epi-TE,0.868,0.0,0.132,0.0
+Epiblast,0.997,0.0,0.003,0.0
+Hypoblast,0.0,0.999,0.001,0.0
+Other,0.189,0.0,0.811,0.0
+TE-like,0.0,0.002,0.998,0.0
+artefact,0.0,0.0,0.0,1.0

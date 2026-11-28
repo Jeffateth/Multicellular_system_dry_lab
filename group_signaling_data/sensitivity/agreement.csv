@@ -1,0 +1,10 @@
+setting,cells_same_label_as_baseline,baseline_hypoblast_cells_still_hypoblast,hypoblast_cells_also_baseline_hypoblast,hypoblast_cells_total
+baseline,1.0,1.0,1.0,13145
+resolution 0.1,0.7973,0.999,0.9951,13197
+resolution 0.2,0.8756,0.9993,0.9701,13541
+resolution 0.5,0.8481,0.9953,0.9442,13856
+GATA4/SOX17 0.75,1.0,1.0,1.0,13145
+GATA4/SOX17 1.25,1.0,1.0,1.0,13145
+pluripotency 0.15,1.0,1.0,1.0,13145
+pluripotency 0.45,0.8056,1.0,1.0,13145
+course rule,,0.999,0.9952,13195

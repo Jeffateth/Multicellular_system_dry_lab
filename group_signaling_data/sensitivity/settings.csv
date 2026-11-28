@@ -1,0 +1,10 @@
+setting,rule,resolution,pluripotency_cut,hypoblast_cut,gata3_cut,changed,n_neighbors_graph,k_vote
+baseline,ours,0.3,0.3,1.0,1.0,none (notebook labeling),20,15
+resolution 0.1,ours,0.1,0.3,1.0,1.0,clustering resolution,20,15
+resolution 0.2,ours,0.2,0.3,1.0,1.0,clustering resolution,20,15
+resolution 0.5,ours,0.5,0.3,1.0,1.0,clustering resolution,20,15
+GATA4/SOX17 0.75,ours,0.3,0.3,0.75,1.0,hypoblast marker cut-off,20,15
+GATA4/SOX17 1.25,ours,0.3,0.3,1.25,1.0,hypoblast marker cut-off,20,15
+pluripotency 0.15,ours,0.3,0.15,1.0,1.0,pluripotency cut-off,20,15
+pluripotency 0.45,ours,0.3,0.45,1.0,1.0,pluripotency cut-off,20,15
+course rule,course,0.1,0.3,0.5,0.3,chapter 08 rule and labels,20,15
