@@ -1,0 +1,6 @@
+anndata
+scanpy
+scikit-learn
+igraph
+leidenalg
+scipy

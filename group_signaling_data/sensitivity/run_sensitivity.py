@@ -16,7 +16,7 @@ Plan (fixed before running):
     well is lower after subtracting the DMSO mean at the same time. No new p-values.
   * Disagreement: per-cell label agreement with the baseline, and with the supplied CSV.
 
-Reads the shared course data in place; writes only to this folder.
+Reads the course data in place (local data/ folder if present, else Euler); writes only to this folder.
 Run from the repository root:  python group_signaling_data/sensitivity/run_sensitivity.py
 """
 from pathlib import Path
@@ -26,10 +26,13 @@ import pandas as pd
 import scanpy as sc
 from sklearn.neighbors import NearestNeighbors
 
-DATA = Path("/cluster/project/mcsliberali/data_mcs_2026")
+LOCAL = Path(__file__).resolve().parents[2] / "data"
+DATA = LOCAL if LOCAL.exists() else Path("/cluster/project/mcsliberali/data_mcs_2026")
 OUT = Path(__file__).resolve().parent
 IDENTITY = ["Oct4", "Nanog", "Sox2", "GATA3", "GATA6", "PDGFRa", "GATA4", "SOX17"]
-CONDITIONS = ["DMSO", "PBS", "MK-2206", "INK128", "IGF"]
+TREATMENTS = ["IGF", "Wortmannin", "MK-2206", "INK128", "PF-4708671",
+              "UCL-TRO-1938", "Glucose", "MEM AA"]
+CONDITIONS = ["DMSO", "PBS"] + TREATMENTS
 KEYS = ["condition", "timepoint_h", "well"]
 
 SETTINGS = pd.DataFrame([
@@ -101,7 +104,7 @@ for resolution in sorted(SETTINGS.resolution.unique()):
                  n_iterations=2, random_state=0)
     clusters[resolution] = controls.obs["cluster"].astype(str).values
 
-# 2. The 15 nearest control cells of every plate cell in our five conditions.
+# 2. The 15 nearest control cells of every plate cell in our ten conditions.
 cells = sc.read_h5ad(DATA / "mcs2026_intensity.h5ad")
 condition = cells.obs.condition.astype(str).replace({"Sapanisertib/INK128": "INK128"})
 keep = condition.isin(CONDITIONS).values
@@ -146,7 +149,7 @@ for (setting, readout) in [(s, r) for s in SETTINGS.setting
     dmso_mean = block[block.condition == "DMSO"].groupby("timepoint_h")[readout].mean()
     centred = block[readout] - block.timepoint_h.map(dmso_mean)
     control = centred[block.condition == "DMSO"].to_numpy()
-    for treatment in ["MK-2206", "INK128", "IGF"]:
+    for treatment in TREATMENTS:
         treated = centred[block.condition == treatment].to_numpy()
         pairs = (treated[:, None] < control[None, :]).mean() + 0.5 * (treated[:, None] == control[None, :]).mean()
         means = block[block.condition.isin(["DMSO", treatment])].groupby(["condition", "timepoint_h"])[readout].mean()
@@ -158,7 +161,7 @@ for (setting, readout) in [(s, r) for s in SETTINGS.setting
                      "treated_lower_in_pairs": pairs, "n_treated_wells": len(treated), "n_dmso_wells": len(control)})
 summary = pd.DataFrame(rows)
 
-# 5. Disagreement with the baseline, per cell (all plate cells in our five conditions).
+# 5. Disagreement with the baseline, per cell (all plate cells in our ten conditions).
 base = labels["baseline"]
 agreement = []
 for setting, lab in labels.items():

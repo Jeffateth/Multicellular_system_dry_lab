@@ -1,14 +1,19 @@
-# Group 5 · Growth signals in differentiating stem cells
+# Group 5 · Growth signals and nutrients in differentiating stem cells
 
-MCS 2026 group project. We blocked the PI3K → AKT → mTOR pathway in differentiating human naive stem cells (HNES1) with **MK-2206** (blocks AKT) or **INK128** (blocks mTOR), or boosted it with **IGF**, and asked what happens to the pathway signal and to the cell types over 84 hours.
+MCS 2026 group project. We treated differentiating human naive stem cells (HNES1) with eight compounds that act on the PI3K → AKT → mTOR pathway or supply nutrients, and asked how they change p-AKT, p-S6 and the cell-type mix over 84 hours.
+
+| Treatment | Action |
+| --- | --- |
+| IGF, UCL-TRO-1938 | Stimulate the pathway (IGF receptor, PI3Kα) |
+| Wortmannin, MK-2206, INK128, PF-4708671 | Inhibit PI3K, AKT, mTORC1/2, S6K1 |
+| Glucose, MEM AA | Add nutrients |
+| DMSO (reference), PBS | Controls |
 
 **Findings**
 
-1. Both inhibitors are associated with lower p-S6, the pathway's output readout. By 84 h the controls fall to a similar level. IGF stays close to DMSO.
-2. Inhibitor-treated cultures contain a smaller fraction, and far fewer, hypoblast-labelled cells (the cells that would form the yolk sac). This holds across nine different labelling settings.
-3. p-S6 is lower even within each cell type, so a change in the cell-type mix alone cannot explain it.
-
-The notebook reads as three questions (signal, cell-type mix, signal within each type), followed by optional sections: other pathway readouts, statistics, a labelling sensitivity check, and methods.
+1. MK-2206 and INK128 clearly lower p-S6; the other treatments do not, once timepoints are pooled. No treatment clearly changes p-AKT.
+2. MK-2206, INK128 and PF-4708671 lower the share and the number of hypoblast-labelled cells (the cells that would form the yolk sac). This holds across nine labelling settings.
+3. p-S6 is lower within every cell type with MK-2206 and INK128, so the changed cell-type mix alone cannot explain it.
 
 ## Run it
 
@@ -17,27 +22,28 @@ pip install -r requirements.txt
 jupyter lab group_signaling.ipynb
 ```
 
-The notebook runs on a laptop in seconds. It only needs the small well-level tables in `group_signaling_data/`.
+The notebook runs on a laptop in seconds and only needs the well-level tables in `group_signaling_data/`.
 
 ## What's here
 
 | Path | Content |
 | --- | --- |
-| `group_signaling.ipynb` | The analysis: three findings, one figure each, and the tests |
-| `group_signaling_data/well_markers.csv` | Average p-S6, p-AKT, Foxo1, Foxo3a per well |
-| `group_signaling_data/well_cell_types.csv` | Share of each cell type per well, and p-S6 / Foxo1 inside each type |
-| `group_signaling_data/well_cell_size.csv` | Cell area and crowding per well and cell type |
-| `group_signaling_data/sensitivity/` | Hypoblast result under nine labelling settings, and `run_sensitivity.py`, which produces it on Euler |
-| `scripts/` | The Euler scripts that made these tables from the course's cell-level data |
+| `group_signaling.ipynb` | The analysis: data, signaling over time, all ten signaling markers, cell types, tests, labelling checks, methods |
+| `group_signaling_data/well_signaling_expanded.csv` | Mean of the ten signaling markers per well |
+| `group_signaling_data/well_cell_types.csv` | Cell count, share of each cell type, and p-S6 / FOXO1 inside each type, per well |
+| `group_signaling_data/well_cell_size.csv` | Cell area, crowding and crowding-adjusted area per well and cell type |
+| `group_signaling_data/sensitivity/` | Hypoblast results under nine labelling settings |
+| `group_signaling_data/*.py` | Scripts that build these tables from the course's cell-level data |
 
-## Rebuilding the tables (optional, on Euler)
+## Rebuilding the tables (optional)
 
-The scripts read the course data in `/cluster/project/mcsliberali/data_mcs_2026/` and write to `~/mcs_celltypes/`. Run them in this order with the course environment, e.g. as a Slurm job:
+The scripts need the course files `mcs2026_intensity.h5ad` and `mcs2026_controls.h5ad`. By default they read a `data/` folder in the repository root (ignored by git), otherwise `/cluster/project/mcsliberali/data_mcs_2026/` on Euler; `--data` / `--input` override this. Each runs in about a minute on a laptop.
 
-1. `ct_explore.py` clusters the control cells
-2. `ct_refine.py` names the cell types and builds the per-well cell-type table
-3. `ct_size.py` builds the cell-size table
-4. `ct_umap.py` (optional) computes UMAP coordinates
-5. `group_signaling_data/sensitivity/run_sensitivity.py` reruns the labelling under each setting (run from the repository root; it writes into that folder)
+```bash
+pip install -r requirements-rebuild.txt
+python group_signaling_data/export_signaling.py --input /path/to/mcs2026_intensity.h5ad
+python group_signaling_data/export_cell_types.py --data /path/to/data_folder
+python group_signaling_data/sensitivity/run_sensitivity.py
+```
 
-The tables in `group_signaling_data/` were then tidied from these outputs (the "SOX17-only" and "Unassigned" types merged into "Other").
+Leiden clustering can differ slightly between library versions, so rerun all three scripts together.
