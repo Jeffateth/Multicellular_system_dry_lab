@@ -28,8 +28,8 @@ The notebook runs on a laptop in seconds and only needs the well-level tables in
 
 | Path | Content |
 | --- | --- |
-| `group_signaling.ipynb` | The analysis: data, signaling over time, all ten signaling markers, cell types, tests, labelling checks, methods |
-| `group_signaling_data/well_signaling_expanded.csv` | Mean of the ten signaling markers per well |
+| `group_signaling.ipynb` | The analysis: p-AKT and p-S6 over time, FOXO and receptor levels, cell types, tests, labelling checks, methods, supplementary figures |
+| `group_signaling_data/well_signaling_expanded.csv` | Mean of each course signaling marker per well (the notebook uses six) |
 | `group_signaling_data/well_cell_types.csv` | Cell count, share of each cell type, and p-S6 / FOXO1 inside each type, per well |
 | `group_signaling_data/well_cell_size.csv` | Cell area, crowding and crowding-adjusted area per well and cell type |
 | `group_signaling_data/sensitivity/` | Hypoblast results under nine labelling settings |
