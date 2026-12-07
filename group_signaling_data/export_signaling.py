@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 TREATMENTS = ["IGF", "Wortmannin", "MK-2206", "INK128", "PF-4708671",
-              "UCL-TRO-1938", "Glucose", "MEM AA"]
+              "UCL-TRO-1938", "Glucose", "MEM AA", "Pd17"]
 MARKERS = ["Foxo3a", "Foxo1", "FGFR1", "PDGFRa", "beta-Catenin",
            "YAP1", "p-S6", "p-AKT", "c-Myc", "RNAPII-pS5"]
 KEYS = ["condition", "timepoint_h", "well"]

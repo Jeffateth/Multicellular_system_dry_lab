@@ -15,6 +15,8 @@ MCS 2026 group project. We treated differentiating human naive stem cells (HNES1
 2. MK-2206, INK128 and PF-4708671 lower the share and the number of hypoblast-labelled cells (the cells that would form the yolk sac). This holds across nine labelling settings.
 3. p-S6 is lower within every cell type with MK-2206 and INK128, so the changed cell-type mix alone cannot explain it.
 
+**Pd17** (a ninth compound; its target still needs to be confirmed) is included in the data tables, the main figures of sections B to D and the grids in `figures/presentation/`. The statistics, label checks, supplement and text cover the eight perturbations above.
+
 ## Run it
 
 ```bash
@@ -34,6 +36,7 @@ The notebook runs on a laptop in seconds and only needs the well-level tables in
 | `group_signaling_data/well_cell_size.csv` | Cell area, crowding and crowding-adjusted area per well and cell type |
 | `group_signaling_data/sensitivity/` | Hypoblast results under nine labelling settings |
 | `group_signaling_data/*.py` | Scripts that build these tables from the course's cell-level data |
+| `figures/presentation/` | Slide figures, including the hypothesis and observed-result grids |
 
 ## Rebuilding the tables (optional)
 

@@ -1,4 +1,4 @@
-"""Label cells and export per-well cell-type and cell-size tables for all ten conditions.
+"""Label cells and export per-well cell-type and cell-size tables for all eleven conditions.
 
 Run from the repository root:
     python group_signaling_data/export_cell_types.py
@@ -19,7 +19,7 @@ from sklearn.neighbors import NearestNeighbors
 
 IDENTITY = ["Oct4", "Nanog", "Sox2", "GATA3", "GATA6", "PDGFRa", "GATA4", "SOX17"]
 CONDITIONS = ["DMSO", "PBS", "IGF", "Wortmannin", "MK-2206", "INK128", "PF-4708671",
-              "UCL-TRO-1938", "Glucose", "MEM AA"]
+              "UCL-TRO-1938", "Glucose", "MEM AA", "Pd17"]
 TYPES = ["Epiblast", "Epi-Hypo", "Hypoblast", "Epi-TE", "TE-like", "Other"]
 KEYS = ["condition", "timepoint_h", "well"]
 MIN_CELLS = 20          # size rows need at least this many cells of one type in a well
@@ -46,7 +46,7 @@ def name_cluster(row, share):
 
 
 def label_cells(data):
-    """Return one row per cell in the ten conditions, with its label, area, crowding and markers."""
+    """Return one row per cell in the eleven conditions, with its label, area, crowding and markers."""
     controls = sc.read_h5ad(data / "mcs2026_controls.h5ad")
     X = np.asarray(controls[:, IDENTITY].X)
     controls.obsm["X_identity"] = X
